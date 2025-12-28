@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.view.MainController"
+      spacing="10.0">
+
+    <stylesheets>
+        <String fx:value="/styles/main.css" />
+    </stylesheets>
+
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <!-- Заголовок программы -->
+    <HBox alignment="CENTER">
+        <Label text="Система ведения научных публикаций"
+               style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+    </HBox>
+
+    <!-- Пользователь и кнопка выхода (справа вверху) -->
+    <HBox alignment="TOP_RIGHT" spacing="10">
+        <Label fx:id="userLabel"
+               style="-fx-font-size: 12px; -fx-font-style: italic; -fx-text-fill: #7f8c8d;"/>
+        <Button fx:id="logoutButton" text="Выход" onAction="#handleLogout"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-font-size: 12px; -fx-padding: 4 8 4 8; -fx-border-radius: 4; -fx-background-radius: 4;"/>
+    </HBox>
+
+    <!-- Панель фильтров и кнопок -->
+    <HBox spacing="10.0" alignment="CENTER_LEFT">
+        <Label text="Фильтр:" style="-fx-font-weight: bold;"/>
+
+        <TextField fx:id="filterTitleField" promptText="По названию" prefWidth="200"/>
+        <TextField fx:id="filterAuthorField" promptText="По автору" prefWidth="150"/>
+        <TextField fx:id="filterYearField" promptText="Год" prefWidth="80"/>
+        <ComboBox fx:id="filterTypeBox" prefWidth="150">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Все"/>
+                    <String fx:value="Статья в журнале"/>
+                    <String fx:value="Доклад конференции"/>
+                    <String fx:value="Глава книги"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <Button fx:id="handleAddPublicationButton" text="Добавить" onAction="#handleAddPublication"/>
+        <Button fx:id="handleEditSelectedButton" text="Редактировать" onAction="#handleEditSelected"/>
+        <Button fx:id="handleDeleteSelectedButton" text="Удалить" onAction="#handleDeleteSelected"/>
+        <Button text="Сохранить данные" onAction="#handleSaveToFile"/>
+        <Button fx:id="importFromFileButton" text="Импорт из файла" onAction="#handleImportFromFile"/>
+    </HBox>
+
+    <!-- Таблица публикаций -->
+    <TableView fx:id="publicationsTable" VBox.vgrow="ALWAYS" prefHeight="500">
+        <columns>
+            <TableColumn fx:id="titleCol" text="Название" resizable="true" sortable="true">
+                <cellValueFactory>
+                    <PropertyValueFactory property="title"/>
+                </cellValueFactory>
+                <prefWidth>350.0</prefWidth>
+                <minWidth>200.0</minWidth>
+            </TableColumn>
+            <TableColumn fx:id="authorCol" text="Автор" resizable="true" sortable="true">
+                <cellValueFactory>
+                    <PropertyValueFactory property="author.name"/>
+                </cellValueFactory>
+                <prefWidth>250.0</prefWidth>
+                <minWidth>150.0</minWidth>
+            </TableColumn>
+            <TableColumn fx:id="yearCol" text="Год" resizable="false" sortable="true">
+                <cellValueFactory>
+                    <PropertyValueFactory property="year.value"/>
+                </cellValueFactory>
+                <prefWidth>80.0</prefWidth>
+            </TableColumn>
+            <TableColumn fx:id="typeCol" text="Тип" resizable="true" sortable="true">
+                <cellValueFactory>
+                    <PropertyValueFactory property="typeName"/>
+                </cellValueFactory>
+                <prefWidth>150.0</prefWidth>
+                <minWidth>100.0</minWidth>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <!-- Аналитика -->
+    <TitledPane text="Аналитика (взвешенные показатели)" expanded="false">
+        <ScrollPane fitToWidth="true" prefHeight="250">
+            <VBox fx:id="analyticsBox" spacing="8">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+            </VBox>
+        </ScrollPane>
+    </TitledPane>
+</VBox>

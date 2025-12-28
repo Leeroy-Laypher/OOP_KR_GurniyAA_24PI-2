@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+
+<ScrollPane fitToWidth="true"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.view.AddPublicationController">
+
+    <stylesheets>
+        <String fx:value="/styles/main.css" />
+    </stylesheets>
+
+    <VBox spacing="10.0">
+        <padding>
+            <Insets top="15" right="15" bottom="15" left="15"/>
+        </padding>
+
+        <Label fx:id="formTitleLabel" styleClass="header-label"/>
+
+        <HBox spacing="10.0">
+            <Label text="Тип:"/>
+            <ComboBox fx:id="typeBox" prefWidth="200"/>
+        </HBox>
+
+        <TextField fx:id="titleField" promptText="Название публикации"/>
+        <TextField fx:id="authorNameField" promptText="Имя автора"/>
+        <TextField fx:id="authorAffField" promptText="Организация (опционально)"/>
+        <TextField fx:id="yearField" promptText="Год издания"/>
+        <TextField fx:id="citationField" promptText="Цитирования (необязательно)"/>
+
+        <!-- Journal -->
+        <VBox fx:id="journalPane" spacing="5.0">
+            <Label text="Для журнальной статьи:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="journalNameField" promptText="Название журнала"/>
+            <HBox spacing="10.0">
+                <TextField fx:id="volumeField" promptText="Том"/>
+                <TextField fx:id="issueField" promptText="Номер"/>
+            </HBox>
+        </VBox>
+
+        <!-- Conference -->
+        <VBox fx:id="conferencePane" spacing="5.0" visible="false">
+            <Label text="Для конференции:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="confNameField" promptText="Название конференции"/>
+            <TextField fx:id="confLocationField" promptText="Место проведения"/>
+        </VBox>
+
+        <!-- Book -->
+        <VBox fx:id="bookPane" spacing="5.0" visible="false">
+            <Label text="Для главы книги:" style="-fx-font-weight: bold;"/>
+            <TextField fx:id="bookTitleField" promptText="Название книги"/>
+            <TextField fx:id="editorsField" promptText="Редакторы"/>
+            <TextField fx:id="publisherField" promptText="Издательство"/>
+        </VBox>
+
+        <HBox spacing="10.0" alignment="CENTER_RIGHT">
+            <Button text="Сохранить" onAction="#handleSave"/>
+            <Button text="Отмена" onAction="#handleCancel"/>
+        </HBox>
+    </VBox>
+</ScrollPane>
